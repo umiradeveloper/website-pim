@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ink text-fg font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-fg;
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: #d4a64a66; color: #fff; }
+  :focus-visible {
+    outline: 2px solid #e9be5f;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-site;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Label mono kecil — gaya "terminal" untuk eyebrow dan path */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-[0.78rem] uppercase tracking-[0.14em] text-accent;
+  }
+
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-lg px-5 py-3 text-[0.97rem] font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  /* Aksi utama = gradasi emas seperti logo */
+  .btn-primary {
+    @apply btn text-signal-ink hover:brightness-110;
+    background: linear-gradient(135deg, #f7dd8f 0%, #d4a64a 48%, #a8752a 100%);
+    box-shadow: 0 0 0 1px #d4a64a66, 0 10px 30px -12px #d4a64aaa;
+  }
+  /* Kilau yang menyapu tombol saat hover */
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.7s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(120%); }
+  .btn-ghost {
+    @apply btn border border-line2 bg-panel/60 text-fg hover:border-accent/70 hover:bg-panel2;
+  }
+
+  /* Grid gambar kerja: garis minor 24px, garis mayor 120px, emas gelap di atas hitam */
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, #4a3f2c66 1px, transparent 1px),
+      linear-gradient(to bottom, #4a3f2c66 1px, transparent 1px),
+      linear-gradient(to right, #2b261e55 1px, transparent 1px),
+      linear-gradient(to bottom, #2b261e55 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  }
+
+  /* Pita peringatan emas-hitam, dipakai tipis sebagai penanda Divisi Konstruksi */
+  .hazard {
+    background: repeating-linear-gradient(-45deg, #d4a64a 0 10px, #0b0a08 10px 20px);
+  }
+
+  /* Garis emas melengkung miring, diambil dari banner brand */
+  .gold-line {
+    background: linear-gradient(90deg, transparent 0%, #a8752a 25%, #f7dd8f 60%, #d4a64a 85%, transparent 100%);
+  }
+
+  /* Label gaya kop gambar kerja */
+  .title-block {
+    @apply rounded-md border border-line2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-muted;
+  }
+
+  /* Kartu dengan sorotan yang mengikuti kursor */
+  .glow-card {
+    @apply relative rounded-2xl border border-line bg-panel transition-colors duration-300;
+    --mx: 50%;
+    --my: 50%;
+  }
+  .glow-card::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx) var(--my), var(--glow, #d4a64a) , transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .glow-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx) var(--my), #d4a64a14, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .glow-card:hover::before,
+  .glow-card:hover::after,
+  .glow-card:focus-within::before { opacity: 1; }
+
+  .text-gradient {
+    background: linear-gradient(90deg, #a8752a, #f7dd8f, #d4a64a, #fff0c2, #a8752a);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .prose-body p + p { @apply mt-4; }
+}
+
+/* Reveal saat scroll: konten tetap ada di HTML (SEO), hanya dianimasikan bila JS aktif */
+.js [data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.js [data-reveal] {
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+/* Gambar kerja: garis tergambar sedikit demi sedikit (path memakai pathLength="1") */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 1.6s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+  animation-delay: var(--t, 0ms);
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.fade-late { opacity: 0; animation: fade-late-in 0.6s ease forwards; animation-delay: var(--t, 0ms); }
+@keyframes fade-late-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* Paket data berjalan di sepanjang jalur kabel */
+.ride {
+  offset-rotate: 0deg;
+  animation: ride var(--dur, 3s) linear infinite;
+  animation-delay: var(--t, 0ms);
+}
+@keyframes ride { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+.glow-card[data-division='TECHNOLOGY'] { --glow: #cbd5e1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .draw { stroke-dashoffset: 0; }
+  .fade-late { opacity: 1; }
+  .ride { display: none; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
+}
