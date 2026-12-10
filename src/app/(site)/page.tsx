@@ -120,12 +120,12 @@ export default async function HomePage() {
                 data-reveal
                 data-division={d.key}
                 style={{ ['--d' as string]: `${i * 120}ms` } as React.CSSProperties}
-                className="glow-card flex flex-col overflow-hidden"
+                className="glow-card flex flex-col"
               >
                 {build ? (
-                  <span className="hazard h-1.5" aria-hidden="true" />
+                  <span className="hazard h-1.5 rounded-t-2xl" aria-hidden="true" />
                 ) : (
-                  <span className="h-1.5 bg-gradient-to-r from-tech via-tech/40 to-transparent" aria-hidden="true" />
+                  <span className="h-1.5 rounded-t-2xl bg-gradient-to-r from-tech via-tech/40 to-transparent" aria-hidden="true" />
                 )}
                 <div className="relative z-10 flex flex-1 flex-col p-7">
                   <div className="flex items-center gap-4">

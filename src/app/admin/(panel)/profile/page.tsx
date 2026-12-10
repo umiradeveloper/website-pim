@@ -3,7 +3,7 @@
 import { Plus, Save, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useToast } from '@/components/admin/toast';
-import { Button, Card, Field, FormError, Input, PageHeader, Skeleton, Textarea } from '@/components/admin/ui';
+import { Button, Card, Field, FormError, LoadError, Input, PageHeader, Skeleton, Textarea } from '@/components/admin/ui';
 import { useResource } from '@/components/admin/use-resource';
 import { api, ApiError } from '@/lib/admin-api';
 import type { Profile } from '@/lib/types';
@@ -11,7 +11,7 @@ import type { Profile } from '@/lib/types';
 const EMPTY: Profile = { description: '', history: '', vision: '', missions: [''], advantages: [{ title: '', description: '' }], stats: [] };
 
 export default function ProfilePage() {
-  const { data, loading } = useResource<Profile | null>('/admin/profile');
+  const { data, loading, error: loadError, reload } = useResource<Profile | null>('/admin/profile');
   const [form, setForm] = useState<Profile>(EMPTY);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<{ message: string; details: string[] } | null>(null);
@@ -47,6 +47,7 @@ export default function ProfilePage() {
   }
 
   if (loading && !data) return <Skeleton className="h-[700px]" />;
+  if (loadError && !data) return <LoadError message={loadError} onRetry={reload} />;
 
   return (
     <form onSubmit={save}>

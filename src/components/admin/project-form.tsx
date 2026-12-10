@@ -166,7 +166,7 @@ export function ProjectForm({ project }: { project?: Project | null }) {
               <div className="grid grid-cols-2 gap-2">
                 {DIVISION_LIST.map((d) => (
                   <label key={d.key} className={cn(
-                    'flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-medium transition',
+                    'flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-panel',
                     form.division === d.key ? d.chip : 'border-line2 text-muted',
                   )}>
                     <input type="radio" name="division" value={d.key} checked={form.division === d.key} onChange={() => set('division', d.key)} className="sr-only" />
@@ -180,7 +180,7 @@ export function ProjectForm({ project }: { project?: Project | null }) {
               <div className="grid grid-cols-2 gap-2">
                 {(['DRAFT', 'PUBLISHED'] as const).map((st) => (
                   <label key={st} className={cn(
-                    'flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-medium transition',
+                    'flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-panel',
                     form.status === st ? 'border-accent bg-accent/10 text-fg' : 'border-line2 text-muted',
                   )}>
                     <input type="radio" name="status" value={st} checked={form.status === st} onChange={() => set('status', st)} className="sr-only" />

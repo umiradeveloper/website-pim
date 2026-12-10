@@ -1,5 +1,7 @@
 'use client';
 
+import { translateValidation } from './validation-messages';
+
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -36,12 +38,14 @@ export async function api<T>(path: string, init: Init = {}): Promise<T> {
   const data = (await res.json().catch(() => null)) as { message?: string | string[] } | null;
   if (!res.ok) {
     const msg = data?.message;
-    const details = Array.isArray(msg) ? msg : [];
-    const text =
-      typeof msg === 'string'
-        ? msg
-        : details[0] ??
-          (res.status === 429 ? 'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.' : 'Terjadi kesalahan. Coba lagi.');
+    const details = (Array.isArray(msg) ? msg : []).map(translateValidation);
+    const fallback =
+      res.status === 429
+        ? 'Terlalu banyak permintaan. Tunggu sebentar lalu coba lagi.'
+        : res.status >= 500 && !data
+          ? 'Server sedang tidak dapat dihubungi. Coba lagi beberapa saat lagi.'
+          : 'Terjadi kesalahan. Coba lagi.';
+    const text = typeof msg === 'string' ? translateValidation(msg) : details[0] ?? fallback;
     throw new ApiError(res.status, text, details);
   }
   return data as T;

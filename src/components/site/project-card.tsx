@@ -12,9 +12,9 @@ export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: 
       data-reveal
       data-division={project.division}
       style={{ ['--d' as string]: `${delay}ms` } as React.CSSProperties}
-      className="glow-card group flex h-full flex-col overflow-hidden hover:bg-panel2"
+      className="glow-card group flex h-full flex-col hover:bg-panel2"
     >
-      <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-ink">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl border-b border-line bg-ink">
         {project.imageUrl ? (
           <img
             src={project.imageUrl}

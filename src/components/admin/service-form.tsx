@@ -158,7 +158,7 @@ export function ServiceForm({ service }: { service?: Service | null }) {
               <div className="grid grid-cols-2 gap-2">
                 {DIVISION_LIST.map((d) => (
                   <label key={d.key} className={cn(
-                    'flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-medium transition',
+                    'flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-panel',
                     form.division === d.key ? d.chip : 'border-line2 text-muted',
                   )}>
                     <input type="radio" name="division" value={d.key} checked={form.division === d.key} onChange={() => setForm((f) => ({ ...f, division: d.key, icon: SERVICE_ICON_MAP[f.icon]?.division === d.key ? f.icon : d.key === 'CONSTRUCTION' ? 'building' : 'web' }))} className="sr-only" />
@@ -172,7 +172,7 @@ export function ServiceForm({ service }: { service?: Service | null }) {
               <div className="grid grid-cols-2 gap-2">
                 {(['DRAFT', 'PUBLISHED'] as const).map((st) => (
                   <label key={st} className={cn(
-                    'flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-medium transition',
+                    'flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2.5 text-sm font-medium transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-panel',
                     form.status === st ? 'border-accent bg-accent/10 text-fg' : 'border-line2 text-muted hover:border-line2',
                   )}>
                     <input type="radio" name="status" value={st} checked={form.status === st} onChange={() => set('status', st)} className="sr-only" />
@@ -200,7 +200,7 @@ export function ServiceForm({ service }: { service?: Service | null }) {
               <div className="grid grid-cols-4 gap-2">
                 {Object.entries(SERVICE_ICON_MAP).filter(([, v]) => v.division === form.division).map(([key, { label }]) => (
                   <label key={key} title={label} className={cn(
-                    'flex cursor-pointer flex-col items-center gap-1 rounded-lg border p-2.5 text-[0.7rem] transition',
+                    'flex cursor-pointer flex-col items-center gap-1 rounded-lg border p-2.5 text-[0.7rem] transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-signal has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-panel',
                     form.icon === key ? 'border-accent bg-accent/10 text-accent' : 'border-line2 text-dim hover:text-fg',
                   )}>
                     <input type="radio" name="icon" value={key} checked={form.icon === key} onChange={() => set('icon', key)} className="sr-only" />

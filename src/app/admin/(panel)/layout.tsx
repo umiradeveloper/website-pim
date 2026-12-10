@@ -42,6 +42,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
   const [unread, setUnread] = useState(0);
   const [open, setOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
 
   useEffect(() => {
     api<Me>('/auth/me').then((r) => setMe(r.user)).catch(() => undefined);
@@ -55,9 +56,12 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
     setLoggingOut(true);
     try {
       await api('/auth/logout', { method: 'POST' });
-    } finally {
       router.replace('/admin/login');
       router.refresh();
+    } catch (e) {
+      // Cookie sesi httpOnly hanya bisa dihapus server: jangan pura-pura sudah keluar
+      setLoggingOut(false);
+      setLogoutError(e instanceof Error ? e.message : 'Logout gagal. Coba lagi.');
     }
   }
 
@@ -103,6 +107,7 @@ export default function PanelLayout({ children }: { children: React.ReactNode })
           className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[0.93rem] text-muted hover:bg-bad/10 hover:text-bad">
           <LogOut size={18} aria-hidden="true" /> {loggingOut ? 'Keluar…' : 'Logout'}
         </button>
+        {logoutError && <p role="alert" className="px-3 pt-1 text-xs text-bad">{logoutError}</p>}
       </div>
     </div>
   );

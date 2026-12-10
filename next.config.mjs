@@ -13,6 +13,8 @@ const nextConfig = {
   reactStrictMode: true,
   // Di development, /api dan /media diteruskan ke NestJS sehingga cookie sesi tetap same-origin.
   // Di production, Nginx meneruskan /api dan /media langsung ke NestJS (lihat docs/DEPLOYMENT.md).
+  // PENTING: tujuan rewrite dibaca saat `next build`, bukan saat `next start`. Bila API_URL berubah,
+  // jalankan build ulang; mengganti env saat start saja tidak berpengaruh untuk /api dari browser.
   async rewrites() {
     return [
       { source: '/api/:path*', destination: `${API_URL}/api/:path*` },

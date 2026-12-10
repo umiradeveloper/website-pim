@@ -13,9 +13,9 @@ export function ServiceCard({ service, delay = 0 }: { service: Service; delay?: 
       data-reveal
       data-division={service.division}
       style={{ ['--d' as string]: `${delay}ms` } as React.CSSProperties}
-      className="glow-card group flex h-full flex-col overflow-hidden p-6 hover:bg-panel2 sm:p-7"
+      className="glow-card group flex h-full flex-col p-6 hover:bg-panel2 sm:p-7"
     >
-      {build && <span className="hazard absolute inset-x-0 top-0 h-1 opacity-80" aria-hidden="true" />}
+      {build && <span className="hazard absolute inset-x-0 top-0 h-1 rounded-t-2xl opacity-80" aria-hidden="true" />}
       <div className="relative z-10 flex items-start justify-between gap-4">
         <span
           className={cn(

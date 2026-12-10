@@ -4,7 +4,7 @@ import { Save } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { MediaPicker } from '@/components/admin/media-picker';
 import { useToast } from '@/components/admin/toast';
-import { Button, Card, Field, FormError, Input, PageHeader, Select, Skeleton, Textarea } from '@/components/admin/ui';
+import { Button, Card, Field, FormError, LoadError, Input, PageHeader, Select, Skeleton, Textarea } from '@/components/admin/ui';
 import { useResource } from '@/components/admin/use-resource';
 import { api, ApiError } from '@/lib/admin-api';
 import type { Hero } from '@/lib/types';
@@ -24,7 +24,7 @@ const EMPTY: Hero = {
 };
 
 export default function HeroPage() {
-  const { data, loading } = useResource<Hero | null>('/admin/hero');
+  const { data, loading, error: loadError, reload } = useResource<Hero | null>('/admin/hero');
   const [form, setForm] = useState<Hero>(EMPTY);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<{ message: string; details: string[] } | null>(null);
@@ -62,6 +62,7 @@ export default function HeroPage() {
   }
 
   if (loading && !data) return <Skeleton className="h-[600px]" />;
+  if (loadError && !data) return <LoadError message={loadError} onRetry={reload} />;
 
   return (
     <form onSubmit={save}>

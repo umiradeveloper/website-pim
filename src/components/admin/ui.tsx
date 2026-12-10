@@ -88,7 +88,7 @@ export function Button({ variant = 'primary', loading, size = 'md', className, c
 }
 
 export function Card({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <section className={cn('rounded-xl border border-line bg-panel p-5 sm:p-6', className)}>{children}</section>;
+  return <section className={cn('min-w-0 rounded-xl border border-line bg-panel p-5 sm:p-6', className)}>{children}</section>;
 }
 
 export function PageHeader({ title, desc, actions }: { title: string; desc?: string; actions?: React.ReactNode }) {
@@ -179,5 +179,17 @@ export function Switch({
         )}
       />
     </button>
+  );
+}
+
+/** Ditampilkan saat data halaman gagal dimuat, supaya admin tidak mengisi form kosong lalu menimpa konten. */
+export function LoadError({ message, onRetry }: { message: string; onRetry: () => void }) {
+  return (
+    <div role="alert" className="rounded-xl border border-bad/40 bg-bad/10 p-6">
+      <p className="font-semibold text-fg">Data belum dapat dimuat</p>
+      <p className="mt-1 text-sm text-[#ffc2c2]">{message}</p>
+      <p className="mt-1 text-sm text-muted">Form disembunyikan agar konten yang tersimpan tidak tertimpa data kosong.</p>
+      <Button type="button" variant="ghost" size="sm" className="mt-4" onClick={onRetry}>Coba lagi</Button>
+    </div>
   );
 }

@@ -33,9 +33,7 @@ export const formatBytes = (n: number) =>
 
 export const MESSAGE_STATUS: Record<MessageStatus, { label: string; tone: string }> = {
   NEW: { label: 'Baru', tone: 'bg-accent/15 text-accent border-accent/40' },
-  IN_PROGRESS: { label: 'Diproses', tone: 'bg-signal/15 text-signal border-signal/40' },
+  IN_PROGRESS: { label: 'Diproses', tone: 'bg-tech/15 text-tech border-tech/40' },
   REPLIED: { label: 'Dibalas', tone: 'bg-ok/15 text-ok border-ok/40' },
   CLOSED: { label: 'Selesai', tone: 'bg-dim/15 text-muted border-line2' },
 };
-
-

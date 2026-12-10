@@ -4,7 +4,7 @@ import { ExternalLink, Save } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { MediaPicker } from '@/components/admin/media-picker';
 import { useToast } from '@/components/admin/toast';
-import { Button, Card, Field, FormError, Input, PageHeader, Skeleton, Textarea } from '@/components/admin/ui';
+import { Button, Card, Field, FormError, LoadError, Input, PageHeader, Skeleton, Textarea } from '@/components/admin/ui';
 import { useResource } from '@/components/admin/use-resource';
 import { api, ApiError } from '@/lib/admin-api';
 import type { Settings } from '@/lib/types';
@@ -22,7 +22,7 @@ const isHttps = (v: string) => {
 };
 
 export default function SettingsPage() {
-  const { data, loading } = useResource<Settings>('/admin/settings');
+  const { data, loading, error: loadError, reload } = useResource<Settings>('/admin/settings');
   const [form, setForm] = useState<Form | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<{ message: string; details: string[] } | null>(null);
@@ -32,6 +32,7 @@ export default function SettingsPage() {
     if (data) setForm(data);
   }, [data]);
 
+  if (loadError && !data) return <LoadError message={loadError} onRetry={reload} />;
   if (loading || !form) return <Skeleton className="h-[900px]" />;
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setForm((f) => (f ? { ...f, [k]: v } : f));
